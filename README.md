@@ -39,6 +39,29 @@ elevação, cores, ícones e ações, com os avançados em dois blocos recolhív
 Onde a versão do HA não suportar, o YAML continua valendo: o editor não é
 caminho obrigatório para nada.
 
+## Identidade no editor
+
+Na lista de elementos do editor visual do `picture-elements`, este elemento
+aparece como **Movimento / Presença** — e não mais como `custom:mw-occupancy-motion-element` /
+`Unknown type`. A segunda linha é o `title:` da config; sem título, o
+`friendly_name` da entidade:
+
+```yaml
+type: custom:mw-occupancy-motion-element
+entity: light.exemplo
+title: 🏠 Luz da cozinha      # só o editor lê; não vira tooltip nem desenho
+```
+
+O `title:` é opcional e não muda nada na planta — quem faz o tooltip continua
+sendo `name:`. O mesmo nome aparece no cabeçalho do sub-editor
+(“Editor de elemento Movimento / Presença”).
+
+Detalhe técnico: o HA não tem registro público para elementos de
+picture-elements (só para card, badge e feature), então o nome vem do bloco
+compartilhado `mw-element-identity v1`, que responde à chave de tradução do
+tipo. Se um dia o HA mudar isso, o elemento volta a mostrar o tipo cru e
+**nada mais muda** — não é caminho de render.
+
 ## Leveza não é detalhe, é requisito
 
 Uma planta tem uma dúzia desses. Três decisões seguram o custo:
